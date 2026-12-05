@@ -45,7 +45,7 @@ Gemini model names get retired from time to time. If you see a "404 model not fo
 Your original file is never modified. Uploaded data lives in a temporary database for your session only, and in write mode Reset data to original brings your file back as you uploaded it.
 
 How it works
---- 
+
 Here's what happens between typing a question and seeing a table. 
 
 1.You pick your data. Use the built-in student table, or upload a CSV or Excel file. Uploaded files get tidied up (clean column names, empty rows dropped) and loaded into a small SQLite database.
@@ -64,20 +64,17 @@ Here's what happens between typing a question and seeing a table.
 6.What happens next depends on what the query does:
 -->It reads data (SELECT): the query runs on a read-only connection and the result appears as a table.
 -->It changes data (INSERT, UPDATE, DELETE): with write mode off, which is the default, it's refused and nothing changes. With write mode on, you see the query first and choose Confirm or Cancel. Only Confirm runs it, and then you're told how many rows changed
---- 
+ 
 Safety features:
 The prompt tells Gemini to write a single SELECT unless write mode is on.
 A code filter checks every query. Reading allows one SELECT only. Writing allows one INSERT, UPDATE or DELETE only. Several statements in one go (a; b) are always rejected, and so are DROP, ALTER, CREATE, ATTACH, PRAGMA and friends.
 A read-only connection is used for all reading, so even a query that slipped through couldn't change anything.
 Confirmation is required for every change in write mode. Switching write mode off throws away any change that was waiting.
 Tests
----
+
 Neither test file needs an API key or internet.
-
 python test_project.py runs the unit tests: database creation, query results, both safety filters, reply parsing, the read-only connection, case-insensitive matching, write mode, and file loading (CSV encodings, separators, Excel sheets, messy headers, size limits).
-
 python test_ui.py drives the real app with a fake Gemini and fake uploads: the demo table, CSV upload, the Excel sheet picker, clarification questions, write mode with confirm and reset, broken files, and switching between data sources. It works in a temporary folder, so your own student.db is left alone.
----
 
 Project layout
 app.py             The Streamlit app: prompt, Gemini call, safety checks, UI
